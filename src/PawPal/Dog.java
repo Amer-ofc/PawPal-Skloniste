@@ -1,15 +1,15 @@
+package PawPal;
+
 import java.util.Scanner;
 
 public class Dog {
-    private static int brojac=0;
     private int id;
     private String ime;
     private int dob;
     private String pasmina;
 
     public Dog() {
-        brojac++;
-        id= brojac;
+
     }
 
     public Dog(String ime, int dob, String pasmina) {
