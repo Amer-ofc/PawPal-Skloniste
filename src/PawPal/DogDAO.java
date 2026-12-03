@@ -3,7 +3,11 @@ import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.MongoCursor;
 import java.util.ArrayList;
+
+import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.Updates;
 import org.bson.Document;
+import org.bson.types.ObjectId;
 
 public class DogDAO{
 
@@ -53,5 +57,31 @@ public ArrayList<Dog> ispisi_svih_cuka() {
         }
         return broj;
     }
+//Azuriranje
+    public void azuriraj_cuku(Dog d) {
+        kolekcija.updateOne(
+                Filters.eq("_id", new ObjectId(d.getId())),
+                Updates.combine(
+                        Updates.set("ime", d.getIme()),
+                        Updates.set("dob", d.getDob()),
+                        Updates.set("pasmina", d.getPasmina()),
+                        Updates.set("status", d.getStatus()),
+                        Updates.set("velicina", d.getVelicina())
+                )
+        );
+    }
 
+    //Brisanje cuke
+    public void obrisi_cuku(String id){
+        kolekcija.deleteOne(Filters.eq("_id", new ObjectId(id)));
+    }
+
+    //Udomljavanje
+    public void udomi_cuku(String id){
+        kolekcija.updateOne(
+                Filters.eq("_id", new ObjectId(id)),
+
+                        Updates.set("status","Udomljen")
+                );
+    }
         }

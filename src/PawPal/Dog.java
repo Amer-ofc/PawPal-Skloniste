@@ -43,7 +43,7 @@ public class Dog {
         return pasmina;
     }
 
-    public String getID(){
+    public String getId(){
         return id;
     }
     public void setPasmina(String pasmina) {
