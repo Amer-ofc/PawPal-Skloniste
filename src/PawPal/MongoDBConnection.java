@@ -2,7 +2,7 @@ package PawPal;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoDatabase;
-
+import org.bson.Document;
 public class MongoDBConnection {
 
 
@@ -13,6 +13,7 @@ public class MongoDBConnection {
         private static final String DB_NAME="PawPal_SklonisteDB";
 
         private static MongoClient client=null;
+
 
         public static MongoDatabase getDatabase(){
             if (client==null){

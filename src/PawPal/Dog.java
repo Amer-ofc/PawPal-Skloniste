@@ -1,21 +1,26 @@
 package PawPal;
 
+import org.bson.Document;
+
 import java.util.Scanner;
 
 public class Dog {
-    private int id;
+    private String id;
     private String ime;
     private int dob;
     private String pasmina;
+    private String status;
+    private String velicina;
 
-    public Dog() {
 
-    }
 
-    public Dog(String ime, int dob, String pasmina) {
+    public Dog(String id,String ime, int dob, String pasmina ,String status, String velicina) {
+        this.id=id;
         this.ime = ime;
         this.dob = dob;
         this.pasmina = pasmina;
+        this.status= status;
+        this.velicina=velicina;
     }
 
     public String getIme() {
@@ -37,12 +42,23 @@ public class Dog {
     public String getPasmina() {
         return pasmina;
     }
-    public int getID(){
+
+    public String getID(){
         return id;
     }
     public void setPasmina(String pasmina) {
         this.pasmina = pasmina;
     }
+
+
+    // Dodavanje settera i gettera za ID,status,velicina koje su dodane u ovu klasu
+    public void setId(String id){this.id=id;}
+
+    public String getStatus(){return status;}
+    public void setStatus(String status){this.status=status;}
+
+    public String getVelicina(){return velicina;}
+    public void setVelicina(String velicina){this.velicina=velicina;}
 
     public void unosCuka(Scanner input) {
         System.out.print("Unesite ime cuke: ");
@@ -82,5 +98,13 @@ public class Dog {
                 break;
         }
 
+    }
+// Dodavanje metode toDocument u kojoj se Java objekat pretvara u Mongo dokument za zapisivanje u bazu
+    public Document toDocument() {
+        return new Document("ime",ime)
+                .append("dob",dob)
+                .append("pasmina",pasmina)
+                .append("status",status)
+                .append("velicina",velicina);
     }
 }
