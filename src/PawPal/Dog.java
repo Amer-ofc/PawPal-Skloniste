@@ -2,7 +2,6 @@ package PawPal;
 
 import org.bson.Document;
 
-import java.util.Scanner;
 
 public class Dog {
     private String id;
@@ -60,45 +59,7 @@ public class Dog {
     public String getVelicina(){return velicina;}
     public void setVelicina(String velicina){this.velicina=velicina;}
 
-    public void unosCuka(Scanner input) {
-        System.out.print("Unesite ime cuke: ");
-        this.ime = input.nextLine();
-        System.out.print("Unesite dob cuke: ");
-        this.dob = input.nextInt();
 
-        input.nextLine();
-
-        System.out.println("Unesite pasminu: ");
-        System.out.println("1 - Labrador");
-        System.out.println("2 - Njemački ovčar");
-        System.out.println("3 - Pudla");
-        System.out.println("4 - Haski");
-        System.out.println("5 - Mjesanac");
-        System.out.println("Vas izbor:");
-        int izborPasmine=input.nextInt();
-        input.nextLine();
-        switch (izborPasmine) {
-            case 1:
-                this.pasmina = "Labrador";
-                break;
-            case 2:
-                this.pasmina="Njemacki ovcar";
-                break;
-            case 3:
-                this.pasmina="Pudla";
-                break;
-            case 4:
-                this.pasmina="Haski";
-                break;
-            case 5:
-                this.pasmina="Mjesanac";
-                break;
-            default:
-                System.out.println("Neispravan broj pasa.");
-                break;
-        }
-
-    }
 // Dodavanje metode toDocument u kojoj se Java objekat pretvara u Mongo dokument za zapisivanje u bazu
     public Document toDocument() {
         return new Document("ime",ime)

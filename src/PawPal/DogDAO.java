@@ -42,7 +42,7 @@ public ArrayList<Dog> ispisi_svih_cuka() {
     public int UkupanBroj_pasa(String status) {
         int broj = 0;
         for (Dog d : ispisi_svih_cuka()) {
-            if (d.getStatus().equals("status")) {
+            if (d.getStatus().equals(status)) {
                 broj++;
             }
         }
@@ -51,7 +51,7 @@ public ArrayList<Dog> ispisi_svih_cuka() {
     public int UkupanBroj_pasa_po_velicini(String velicina) {
         int broj = 0;
         for (Dog d : ispisi_svih_cuka()) {
-            if (d.getStatus().equals("velicina")) {
+            if (d.getVelicina().equals(velicina)) {
                 broj++;
             }
         }
@@ -84,4 +84,17 @@ public ArrayList<Dog> ispisi_svih_cuka() {
                         Updates.set("status","Udomljen")
                 );
     }
+
+    //Pocetni podaci
+    public void ubaciPocetnePodatke(){
+        if(kolekcija.countDocuments()==0){
+            dodaj_cuku(new Dog(null,"Rex",3,"Mješanac","U skolništu","Srednji"));
+            dodaj_cuku(new Dog(null,"Luna",1,"Labrador","U skolništu","Mali"));
+            dodaj_cuku(new Dog(null,"Boris",7,"Mješanac","U skolništu","Veliki"));
+            dodaj_cuku(new Dog(null,"Zara",1,"Husky","U skolništu","Srednji"));
+
+        }
+
+    }
+
         }
