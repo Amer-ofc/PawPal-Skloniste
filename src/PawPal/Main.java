@@ -21,8 +21,23 @@ public static void main(String[] args) {
     ispis(dao);
 
      */
+    //Testiranje update-a - uspjesno
+    /*
+    Dog d = dao.ispisi_svih_cuka().get(0);
+    d.setIme("Novo");
+    dao.azuriraj_cuku(d);
+    ispis(dao);
 
+    String id = dao.ispisi_svih_cuka().get(1).getId();
+    dao.udomi_cuku(id);
+    ispis(dao);
+
+    System.out.println("Udomljenih: " + dao.UkupanBroj_pasa("Udomljen"));
+    System.out.println("Velikih: " + dao.UkupanBroj_pasa_po_velicini("Veliki"));
+*/
 }
+
+
 
 
 }
