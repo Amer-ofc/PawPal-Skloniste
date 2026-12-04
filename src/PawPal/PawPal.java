@@ -4,6 +4,9 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 
 
@@ -64,7 +67,7 @@ public class PawPal {
                 }
                 int dob;
                 try {
-                    dob = Integer.parseInt(imeField.getText());
+                    dob = Integer.parseInt(dobField.getText());
 
                 } catch (NumberFormatException ex) {
                     JOptionPane.showMessageDialog(glavniPanel, "Dob mora biti cijeli broj!");
@@ -85,6 +88,24 @@ public class PawPal {
                 return;
 
             }
+                String ime = imeField.getText();
+                if (ime.isEmpty()) {
+                    JOptionPane.showMessageDialog(glavniPanel, "Molimo unesite ime psa!");
+                    return;
+                }
+                int dob;
+                try {
+                    dob = Integer.parseInt(dobField.getText());
+
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(glavniPanel, "Dob mora biti cijeli broj!");
+                    return;
+                }
+                Dog cuko = new Dog(cuke.get(red).getId(), ime, dob, (String) pasminaCombo.getSelectedItem(), (String) statusCombo.getSelectedItem(), (String) velicinaCombo.getSelectedItem());
+                dao.azuriraj_cuku(cuko);
+                osvjeziTabelu();
+
+
 
             }
         });
@@ -106,6 +127,47 @@ public class PawPal {
                     String id = cuke.get(red).getId();
                     dao.obrisi_cuku(id);
                     osvjeziTabelu();
+                }
+            }
+        });
+        udomiButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                int red = tabela.getSelectedRow();
+                if (red == -1 ){
+                    JOptionPane.showMessageDialog(glavniPanel, "Molimo izaberite red");
+                    return;
+
+                }
+                int odgovor=JOptionPane.showConfirmDialog(glavniPanel,"Jeste li sigurni da zelite izbrisati ovog psa","Potvrda brisanja",JOptionPane.YES_NO_OPTION);
+
+                if(odgovor == JOptionPane.YES_OPTION){
+                    String id = cuke.get(red).getId();
+                    dao.udomi_cuku(id);
+                    osvjeziTabelu();
+                }
+            }
+        });
+        exportButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                JFileChooser izbor = new JFileChooser();
+                izbor.setSelectedFile(new File("Izvjestaj.txt"));
+                File fajl = izbor.getSelectedFile();
+                try (FileWriter pisac = new FileWriter(fajl)) {
+                    pisac.write("Ukupno pasa: " + cuke.size() + "\n");
+                    pisac.write("U skloništu: " + dao.UkupanBroj_pasa("U skloništu") + "\n");
+                    pisac.write("Udomljeni: " + dao.UkupanBroj_pasa("Udomljen") + "\n");
+                    pisac.write("Na liječenju: " + dao.UkupanBroj_pasa("Na liječenju") + "\n");
+                    pisac.write("\n");
+                    pisac.write("Po veličini:\n");
+                    pisac.write("Mali: " + dao.UkupanBroj_pasa_po_velicini("Mali") + "\n");
+                    pisac.write("Srednji: " + dao.UkupanBroj_pasa_po_velicini("Srednji") + "\n");
+                    pisac.write("Veliki: " + dao.UkupanBroj_pasa_po_velicini("Veliki") + "\n");
+
+                    JOptionPane.showMessageDialog(glavniPanel, "Izvještaj je uspješno spremljen.");
+                } catch (IOException ex) {
+                    JOptionPane.showMessageDialog(glavniPanel, "Greška pri spremanju fajla!");
                 }
             }
         });
