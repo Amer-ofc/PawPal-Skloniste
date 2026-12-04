@@ -6,6 +6,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
+
 public class PawPal {
     private JPanel glavniPanel;
     private JButton brisiButton;
@@ -21,11 +22,22 @@ public class PawPal {
     private JButton exportButton;
 
     private DogDAO dao = new DogDAO();
-    private ArrayList<Dog> psi = new ArrayList<>();
-    private DefaultTableModel dtm;
+    private ArrayList<Dog> cuke = new ArrayList<>();
+    private DefaultTableModel model;
 
     public PawPal() {
-//Dodavanje item-a u combo boxove
+//Ovdje smo modelu dodjeli nazive kolona kao i broj redova, i takoder smo ukinuli da klikom na tabelu
+// mogu se izmjeniti podaci koji ne mjenjaju direktno nista u bazi
+        model = new DefaultTableModel(
+                new String[]{"Ime", "Dob", "Pasmina", "Status", "Veličina"}, 0) {
+            @Override
+            public boolean isCellEditable(int red, int kolona) {
+                return false;
+            }
+        };
+        tabela.setModel(model);
+
+        //Dodavanje item-a u combo boxove
         pasminaCombo.addItem("Labrador");
         pasminaCombo.addItem("Njemacki ovcar");
         pasminaCombo.addItem("Pudla");
@@ -45,22 +57,40 @@ public class PawPal {
         upisiButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                String ime=imeField.getText();
-                if(ime.isEmpty()){
-                    JOptionPane.showMessageDialog(glavniPanel,"Molimo unesite ime psa!");
+                String ime = imeField.getText();
+                if (ime.isEmpty()) {
+                    JOptionPane.showMessageDialog(glavniPanel, "Molimo unesite ime psa!");
                     return;
                 }
                 int dob;
-                try{
-                    dob=Integer.parseInt(imeField.getText());
+                try {
+                    dob = Integer.parseInt(imeField.getText());
 
-                }catch(NumberFormatException ex){
-                    JOptionPane.showMessageDialog(glavniPanel,"Dob mora biti cijeli broj!");
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(glavniPanel, "Dob mora biti cijeli broj!");
                     return;
                 }
-                Dog cuko = new Dog (null,ime,dob,(String) pasminaCombo.getSelectedItem(),(String) statusCombo.getSelectedItem(),(String) velicinaCombo.getSelectedItem());
+                Dog cuko = new Dog(null, ime, dob, (String) pasminaCombo.getSelectedItem(), (String) statusCombo.getSelectedItem(), (String) velicinaCombo.getSelectedItem());
                 dao.dodaj_cuku(cuko);
+                osvjeziTabelu();
             }
+
         });
     }
+
+
+    //Takoder i ovdje koristimo model kako bih refresh tabele uradili
+
+    private void osvjeziTabelu() {
+        model.setRowCount(0);
+        cuke = dao.ispisi_svih_cuka();
+        for (Dog d : cuke) {
+            model.addRow(new Object[]{d.getIme(), d.getDob(),
+                    d.getPasmina(), d.getStatus(), d.getVelicina()});
+        }
+    }
+    public JPanel getGlavniPanel() {
+        return glavniPanel;
+    }
 }
+

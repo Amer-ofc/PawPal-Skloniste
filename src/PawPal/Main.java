@@ -2,6 +2,8 @@ package PawPal;
 
 import com.mongodb.client.MongoDatabase;
 
+import javax.swing.*;
+
 public class Main {
     //Napravili smo metodu od standardnog ispisa radi lakseg pregleda i testiranja
    static void ispis(DogDAO dao){
@@ -13,6 +15,13 @@ public class Main {
 public static void main(String[] args) {
     MongoDatabase db= MongoDBConnection.getDatabase();
     DogDAO dao = new DogDAO();
+
+    JFrame frame = new JFrame("PawPal Kartoteka");
+    frame.setContentPane(new PawPal().getGlavniPanel());
+    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    frame.setSize(700, 600);
+    frame.setLocationRelativeTo(null);
+    frame.setVisible(true);
 
   // dao.dodaj_cuku(new Dog(null, "Test", 4, "Labrador", "U skloništu", "Veliki"));
     /*
@@ -35,6 +44,7 @@ public static void main(String[] args) {
     System.out.println("Udomljenih: " + dao.UkupanBroj_pasa("Udomljen"));
     System.out.println("Velikih: " + dao.UkupanBroj_pasa_po_velicini("Veliki"));
 */
+
 }
 
 
