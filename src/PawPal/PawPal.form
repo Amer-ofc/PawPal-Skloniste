@@ -95,18 +95,10 @@
           <text value="Velicina:"/>
         </properties>
       </component>
-      <component id="e55af" class="javax.swing.JButton" binding="upisiButton">
-        <constraints>
-          <grid row="6" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
-        </constraints>
-        <properties>
-          <text value="Upisi psa"/>
-        </properties>
-      </component>
       <component id="73f10" class="javax.swing.JButton" binding="azurirajButton">
         <constraints>
           <grid row="6" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false">
-            <preferred-size width="198" height="34"/>
+            <preferred-size width="230" height="30"/>
           </grid>
         </constraints>
         <properties>
@@ -115,7 +107,9 @@
       </component>
       <component id="38321" class="javax.swing.JButton" binding="brisiButton">
         <constraints>
-          <grid row="7" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+          <grid row="7" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false">
+            <preferred-size width="211" height="34"/>
+          </grid>
         </constraints>
         <properties>
           <text value="Izbrisi"/>
@@ -124,7 +118,7 @@
       <component id="e83bb" class="javax.swing.JButton" binding="udomiButton">
         <constraints>
           <grid row="7" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false">
-            <preferred-size width="198" height="34"/>
+            <preferred-size width="267" height="34"/>
           </grid>
         </constraints>
         <properties>
@@ -137,6 +131,16 @@
         </constraints>
         <properties>
           <text value="Export"/>
+        </properties>
+      </component>
+      <component id="e55af" class="javax.swing.JButton" binding="upisiButton">
+        <constraints>
+          <grid row="6" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false">
+            <preferred-size width="231" height="34"/>
+          </grid>
+        </constraints>
+        <properties>
+          <text value="Upisi psa"/>
         </properties>
       </component>
     </children>

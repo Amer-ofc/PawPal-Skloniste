@@ -110,6 +110,19 @@ public class PawPal {
             }
         });
         osvjeziTabelu();
+
+        //Ovaj dio koda omogucava da se prilikom klika na odredeni red u tabeli
+        //Popuni dva txtfielda ispod i tri combovoxa za lakse azuriranje
+        tabela.getSelectionModel().addListSelectionListener(e -> {
+            int red = tabela.getSelectedRow();
+            if (red == -1) return;
+            Dog pas = cuke.get(red);
+            imeField.setText(pas.getIme());
+            dobField.setText(String.valueOf(pas.getDob()));
+            pasminaCombo.setSelectedItem(pas.getPasmina());
+            statusCombo.setSelectedItem(pas.getStatus());
+            velicinaCombo.setSelectedItem(pas.getVelicina());
+        });
 //U brisi button akciju provjeravamo da li je odabran redm izbacujemo pop up da li sigurno zelite izbrisati psa
         //i nakon toga provjeravamo ako je da brisemo i refresh tabele radimo
         brisiButton.addActionListener(new ActionListener() {
@@ -121,7 +134,7 @@ public class PawPal {
                     return;
 
                 }
-                int odgovor=JOptionPane.showConfirmDialog(glavniPanel,"Jeste li sigurni da zelite izbrisati ovog psa","Potvrda brisanja",JOptionPane.YES_NO_OPTION);
+                int odgovor=JOptionPane.showConfirmDialog(glavniPanel,"Jeste li sigurni da zelite izbrisati ovaj karton?","Potvrda brisanja",JOptionPane.YES_NO_OPTION);
 
                 if(odgovor == JOptionPane.YES_OPTION){
                     String id = cuke.get(red).getId();
@@ -139,7 +152,7 @@ public class PawPal {
                     return;
 
                 }
-                int odgovor=JOptionPane.showConfirmDialog(glavniPanel,"Jeste li sigurni da zelite izbrisati ovog psa","Potvrda brisanja",JOptionPane.YES_NO_OPTION);
+                int odgovor=JOptionPane.showConfirmDialog(glavniPanel,"Udomi psa?","Potvrda udomljvanja",JOptionPane.YES_NO_OPTION);
 
                 if(odgovor == JOptionPane.YES_OPTION){
                     String id = cuke.get(red).getId();
@@ -153,6 +166,9 @@ public class PawPal {
             public void actionPerformed(ActionEvent e) {
                 JFileChooser izbor = new JFileChooser();
                 izbor.setSelectedFile(new File("Izvjestaj.txt"));
+                if (izbor.showSaveDialog(glavniPanel) != JFileChooser.APPROVE_OPTION) {
+                    return;
+                }
                 File fajl = izbor.getSelectedFile();
                 try (FileWriter pisac = new FileWriter(fajl)) {
                     pisac.write("Ukupno pasa: " + cuke.size() + "\n");
