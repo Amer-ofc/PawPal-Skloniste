@@ -1,9 +1,9 @@
 Ukupno pasa: 4
-U skloništu: 0
-Udomljeni: 3
+U skloništu: 4
+Udomljeni: 0
 Na liječenju: 0
 
 Po veličini:
-Mali: 0
-Srednji: 3
+Mali: 1
+Srednji: 2
 Veliki: 1
