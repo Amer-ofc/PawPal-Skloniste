@@ -15,6 +15,7 @@ public class Main {
 public static void main(String[] args) {
     MongoDatabase db= MongoDBConnection.getDatabase();
     DogDAO dao = new DogDAO();
+    new DogDAO().ubaciPocetnePodatke();
 
     JFrame frame = new JFrame("PawPal Kartoteka");
     frame.setContentPane(new PawPal().getGlavniPanel());

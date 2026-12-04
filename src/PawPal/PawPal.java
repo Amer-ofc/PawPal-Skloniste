@@ -76,6 +76,39 @@ public class PawPal {
             }
 
         });
+        azurirajButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+            int red = tabela.getSelectedRow();
+            if (red == -1) {
+                JOptionPane.showMessageDialog(glavniPanel, "Molimo izaberite red!");
+                return;
+
+            }
+
+            }
+        });
+        osvjeziTabelu();
+//U brisi button akciju provjeravamo da li je odabran redm izbacujemo pop up da li sigurno zelite izbrisati psa
+        //i nakon toga provjeravamo ako je da brisemo i refresh tabele radimo
+        brisiButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                int red = tabela.getSelectedRow();
+                if (red == -1 ){
+                    JOptionPane.showMessageDialog(glavniPanel, "Molimo izaberite red");
+                    return;
+
+                }
+                int odgovor=JOptionPane.showConfirmDialog(glavniPanel,"Jeste li sigurni da zelite izbrisati ovog psa","Potvrda brisanja",JOptionPane.YES_NO_OPTION);
+
+                if(odgovor == JOptionPane.YES_OPTION){
+                    String id = cuke.get(red).getId();
+                    dao.obrisi_cuku(id);
+                    osvjeziTabelu();
+                }
+            }
+        });
     }
 
 
