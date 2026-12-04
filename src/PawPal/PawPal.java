@@ -7,6 +7,7 @@ import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.text.AttributedCharacterIterator;
 import java.util.ArrayList;
 
 
@@ -42,10 +43,10 @@ public class PawPal {
 
         //Dodavanje item-a u combo boxove
         pasminaCombo.addItem("Labrador");
-        pasminaCombo.addItem("Njemacki ovcar");
+        pasminaCombo.addItem("Njemački ovčar");
         pasminaCombo.addItem("Pudla");
         pasminaCombo.addItem("Husky");
-        pasminaCombo.addItem("Mjesanac");
+        pasminaCombo.addItem("Mješanac");
 
         statusCombo.addItem("U skloništu");
         statusCombo.addItem("Udomljen");
@@ -75,10 +76,15 @@ public class PawPal {
                 }
                 Dog cuko = new Dog(null, ime, dob, (String) pasminaCombo.getSelectedItem(), (String) statusCombo.getSelectedItem(), (String) velicinaCombo.getSelectedItem());
                 dao.dodaj_cuku(cuko);
+                //Dodajemo acitivity log prije refresha tabele
+                ActivityLog.zapisi("UPIS: dodan pas " + ime + ",pasmina:"+pasminaCombo.getSelectedItem());
+
+
                 osvjeziTabelu();
             }
 
         });
+        //Vrlo slicno uraden kao upisi ali pozivamo azuiraraj na kraju
         azurirajButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -103,8 +109,9 @@ public class PawPal {
                 }
                 Dog cuko = new Dog(cuke.get(red).getId(), ime, dob, (String) pasminaCombo.getSelectedItem(), (String) statusCombo.getSelectedItem(), (String) velicinaCombo.getSelectedItem());
                 dao.azuriraj_cuku(cuko);
+                ActivityLog.zapisi("AŽURIRANJE: pas " + ime + ",ID:"+cuko.getId());
                 osvjeziTabelu();
-
+                JOptionPane.showMessageDialog(glavniPanel,"Karton je uspješno ažuriran");
 
 
             }
@@ -134,15 +141,19 @@ public class PawPal {
                     return;
 
                 }
-                int odgovor=JOptionPane.showConfirmDialog(glavniPanel,"Jeste li sigurni da zelite izbrisati ovaj karton?","Potvrda brisanja",JOptionPane.YES_NO_OPTION);
+                int odgovor=JOptionPane.showConfirmDialog(glavniPanel,"Jeste li sigurni da želite izbrisati ovaj karton?","Potvrda brisanja",JOptionPane.YES_NO_OPTION);
 
                 if(odgovor == JOptionPane.YES_OPTION){
                     String id = cuke.get(red).getId();
                     dao.obrisi_cuku(id);
+                    ActivityLog.zapisi("BRISANJE: pas " + cuke.get(red).getIme() + ",ID:" + id);
+
                     osvjeziTabelu();
                 }
             }
         });
+        //Udomi je vrlo slican brisi akciji ali opet se razlikuje po tome sto zovemo udomi cuku
+        //u kojoj  se status mjenja iz trenutnog u Udomljen
         udomiButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -157,10 +168,13 @@ public class PawPal {
                 if(odgovor == JOptionPane.YES_OPTION){
                     String id = cuke.get(red).getId();
                     dao.udomi_cuku(id);
+                    ActivityLog.zapisi("UDOMLJAVANJE: pas " + cuke.get(red).getIme() + ",ID:" + id);
                     osvjeziTabelu();
                 }
             }
         });
+        //Export nam omogucava snimanje file gdje hocemo
+        //Radi na osnovu dvije metode iz DogDao klase koje broje na osnovu prosljednih parametara
         exportButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
