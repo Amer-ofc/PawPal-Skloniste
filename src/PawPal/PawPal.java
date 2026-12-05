@@ -1,7 +1,9 @@
 package PawPal;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
@@ -24,6 +26,8 @@ public class PawPal {
     private JButton azurirajButton;
     private JButton udomiButton;
     private JButton exportButton;
+    private JLabel slikaLabel;
+    private JLabel zanimljivtekstLabel;
 
     private DogDAO dao = new DogDAO();
     private ArrayList<Dog> cuke = new ArrayList<>();
@@ -40,6 +44,13 @@ public class PawPal {
             }
         };
         tabela.setModel(model);
+        // Uredivanje izgleda tabele
+        tabela.setRowHeight(30);
+        tabela.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 14));
+        tabela.setFont(new Font("Segoe UI", Font.PLAIN,12));
+        tabela.setShowGrid(false);
+        tabela.setIntercellSpacing(new Dimension(0, 0));
+
 
         //Dodavanje item-a u combo boxove
         pasminaCombo.addItem("Labrador");
@@ -47,6 +58,7 @@ public class PawPal {
         pasminaCombo.addItem("Pudla");
         pasminaCombo.addItem("Husky");
         pasminaCombo.addItem("Mješanac");
+
 
         statusCombo.addItem("U skloništu");
         statusCombo.addItem("Udomljen");
@@ -56,6 +68,10 @@ public class PawPal {
         velicinaCombo.addItem("Srednji");
         velicinaCombo.addItem("Veliki");
 
+
+        pasminaCombo.addActionListener(e ->
+                prikaziPasminu((String) pasminaCombo.getSelectedItem()));
+        prikaziPasminu((String) pasminaCombo.getSelectedItem());
 //Klikom na dugme upisi psa se izvrsava kod,gdje se provjerava
 // unos prva dva text fielda i selektovani item 3 combo boxa
         upisiButton.addActionListener(new ActionListener() {
@@ -129,6 +145,7 @@ public class PawPal {
             pasminaCombo.setSelectedItem(pas.getPasmina());
             statusCombo.setSelectedItem(pas.getStatus());
             velicinaCombo.setSelectedItem(pas.getVelicina());
+            prikaziPasminu(pas.getPasmina());
         });
 //U brisi button akciju provjeravamo da li je odabran redm izbacujemo pop up da li sigurno zelite izbrisati psa
         //i nakon toga provjeravamo ako je da brisemo i refresh tabele radimo
@@ -216,6 +233,45 @@ public class PawPal {
     }
     public JPanel getGlavniPanel() {
         return glavniPanel;
+    }
+    private ImageIcon ucitajSliku(String putanja, int sirina, int visina) {
+        if (putanja == null ||putanja.isEmpty()) return null;
+        java.net.URL url = getClass().getResource(putanja);
+        if (url == null) {
+            return null;   // slika nije nađena
+        }
+        Image img = new ImageIcon(url).getImage()
+                .getScaledInstance(sirina, visina, Image.SCALE_SMOOTH);
+        return new ImageIcon(img);
+    }
+
+    private void prikaziPasminu(String pasmina) {
+        String slika = "";
+        String tekst = "";
+
+        if ("Husky".equals(pasmina)) {
+            slika = "/husky.jpg";
+            tekst = "Sibirski haski uzgajali su Čukči u Sibiru kao vučne pse koji mogu satima trčati po velikoj hladnoći. Poznat je po svjetloplavim očima, a neki imaju i svako oko druge boje. Umjesto lajanja često \"pjeva\", i vješt je u bijegu preko ograda.";
+        } else if ("Labrador".equals(pasmina)) {
+            slika = "/labrador.jpg";
+            tekst = "Iako se zove po Labradoru, porijeklom je s Newfoundlanda u Kanadi, gdje je pomagao ribarima da izvlače mreže. Ima plivaće kožice među prstima i rep poput vidre, pa je odličan plivač. Zbog blage naravi i inteligencije često postaje pas vodič.";
+        }else if ("Njemački ovčar".equals(pasmina)) {
+            slika = "/njemacki_ovcar.jpg";
+            tekst = "Pasmina je nastala u Njemačkoj krajem 19. vijeka kao pas čuvar stada. Danas je jedan od najpoznatijih radnih pasa: služi u policiji, vojsci i spasilačkim timovima. Veoma je inteligentan i uči nove komande za nekoliko ponavljanja.";
+
+        }else if ("Mješanac".equals(pasmina)) {
+            slika = "/mjesanac.jpg";
+            tekst = "Svaki mješanac je jedinstven, nema dva ista, a u skloništima ih je najviše. Često su otporni i prilagodljivi, a karakter im se ne može predvidjeti po pasmini, pa svaki ima svoju priču.";
+
+        }else if("Pudla".equals(pasmina)){
+            slika = "/pudla.jpg";
+            tekst ="Pudle su prvobitno bile lovački psi koji su iz vode donosili ulovljene ptice, a ošišana griva štitila im je zglobove i organe od hladne vode. Danas se smatra jednom od najinteligentnijih pasmina, a skoro da ne linja, pa je čest izbor za ljude s alergijama.";
+
+        }
+
+
+        slikaLabel.setIcon(ucitajSliku(slika, 320, 200));
+        zanimljivtekstLabel.setText("<html><div style='width:250px'>" + tekst + "</div></html>");
     }
 }
 
