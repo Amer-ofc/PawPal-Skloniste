@@ -13,10 +13,7 @@ FlatLaf (moderan izgled sučelja)
 
 Setup:
 1. Instalirati i pokrenuti MongoDB na localhost:27017. Opcionalno instalirali MongoDB Compass za olakšan pregled baze.
-2. U IntelliJ IDEA - provjeriti da su dodane biblioteke:
--mongodb-driver-sync (bson i mongodb-driver-core)
--flatlaf
-3. Pokrenuti klasu Main
+2. Pokrenuti klasu Main
 
 Prvi prvom pokretanju baza se automatski popuni sa četiri psa. Ako kolekcija već sadrži podatke,
 početni podaci se neće dodati ponovo.
