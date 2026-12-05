@@ -58,9 +58,9 @@ Udomljeni: 0
 Na liječenju: 0
 
 Po veličini:
-Mali: 0
+Mali: 1
 Srednji: 2
-Veliki: 2
+Veliki: 1
 
 Primjer dnevnika (dnevnik.log):
 [05/12/2026 11:21:51]UPIS: dodan pas Tina,pasmina:Labrador

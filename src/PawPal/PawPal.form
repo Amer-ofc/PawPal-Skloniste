@@ -102,7 +102,7 @@
           </grid>
         </constraints>
         <properties>
-          <text value="Azuriraj"/>
+          <text value="Ažuriraj"/>
         </properties>
       </component>
       <component id="38321" class="javax.swing.JButton" binding="brisiButton">
@@ -112,7 +112,7 @@
           </grid>
         </constraints>
         <properties>
-          <text value="Izbrisi"/>
+          <text value="Izbriši"/>
         </properties>
       </component>
       <component id="e83bb" class="javax.swing.JButton" binding="udomiButton">
@@ -140,7 +140,7 @@
           </grid>
         </constraints>
         <properties>
-          <text value="Upisi psa"/>
+          <text value="Upiši psa"/>
         </properties>
       </component>
       <component id="4bf84" class="javax.swing.JLabel" binding="slikaLabel">

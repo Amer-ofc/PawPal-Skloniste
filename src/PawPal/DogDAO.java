@@ -89,7 +89,7 @@ public ArrayList<Dog> ispisi_svih_cuka() {
     public void ubaciPocetnePodatke(){
         if(kolekcija.countDocuments()==0){
             dodaj_cuku(new Dog(null,"Rex",3,"Mješanac","U skloništu","Srednji"));
-            dodaj_cuku(new Dog(null,"Luna",1,"Labrador","U skloništu","Mali"));
+            dodaj_cuku(new Dog(null,"Luna",2,"Labrador","U skloništu","Mali"));
             dodaj_cuku(new Dog(null,"Boris",7,"Mješanac","U skloništu","Veliki"));
             dodaj_cuku(new Dog(null,"Zara",1,"Husky","U skloništu","Srednji"));
 
