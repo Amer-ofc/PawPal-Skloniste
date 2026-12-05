@@ -1,9 +1,9 @@
 package PawPal;
 
+import com.formdev.flatlaf.FlatLightLaf;
 import com.mongodb.client.MongoDatabase;
 
 import javax.swing.*;
-
 public class Main {
     //Napravili smo metodu od standardnog ispisa radi lakseg pregleda i testiranja
    static void ispis(DogDAO dao){
@@ -13,6 +13,7 @@ public class Main {
         }
     }
 public static void main(String[] args) {
+    FlatLightLaf.setup();
     MongoDatabase db= MongoDBConnection.getDatabase();
     DogDAO dao = new DogDAO();
     new DogDAO().ubaciPocetnePodatke();
@@ -23,6 +24,8 @@ public static void main(String[] args) {
     frame.setSize(700, 600);
     frame.setLocationRelativeTo(null);
     frame.setVisible(true);
+
+
 
   // dao.dodaj_cuku(new Dog(null, "Test", 4, "Labrador", "U skloništu", "Veliki"));
     /*
@@ -46,6 +49,8 @@ public static void main(String[] args) {
     System.out.println("Velikih: " + dao.UkupanBroj_pasa_po_velicini("Veliki"));
 */
 
+
+    //izgled
 }
 
 
