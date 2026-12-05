@@ -16,7 +16,7 @@ Setup:
 2. Pokrenuti klasu Main
 
 Prvi prvom pokretanju baza se automatski popuni sa četiri psa. Ako kolekcija već sadrži podatke,
-početni podaci se neće dodati ponovo.
+početni podaci se neće dodati ponovo.Dodane su biblioteke i slike u resources
 
 Struktura projekta
 Klasa Main - Pokreće aplikaciju, postavlja izgled (FlatLaf), ubacuje početne podatke i otvara prozor.
